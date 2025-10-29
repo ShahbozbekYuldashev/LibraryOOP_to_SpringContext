@@ -1,0 +1,116 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
+
+    <bean name="mainController" class="dasturlash.uz.controller.MainController">
+        <property name="initService" ref="initService"/>
+        <property name="bookService" ref="bookService"/>
+        <property name="categoryService" ref="categoryService"/>
+        <property name="authService" ref="authService"/>
+        <property name="scannerText" ref="scannerText" />
+        <property name="scannerNumber" ref="scannerNumber"/>
+    </bean>
+
+    <bean name="adminController" class="dasturlash.uz.controller.AdminController">
+        <property name="scannerUtil" ref="scannerUtil" />
+        <property name="bookController" ref="bookController" />
+        <property name="categoryController" ref="categoryController" />
+        <property name="studentProfileController" ref="studentProfileController" />
+        <property name="profileController" ref="profileController" />
+    </bean>
+
+    <bean name="bookController" class="dasturlash.uz.controller.BookController">
+        <property name="scannerUtil" ref="scannerUtil" />
+        <property name="scannerText" ref="scannerText" />
+        <property name="scannerNumber" ref="scannerNumber"/>
+        <property name="bookService" ref="bookService" />
+        <property name="studentBookService" ref="studentBookService"/>
+    </bean>
+
+    <bean name="categoryController" class="dasturlash.uz.controller.CategoryController">
+        <property name="categoryService" ref="categoryService"/>
+        <property name="scannerText" ref="scannerText"/>
+        <property name="scannerNumber" ref="scannerNumber"/>
+    </bean>
+
+    <bean name="profileController" class="dasturlash.uz.controller.ProfileController">
+        <property name="profileService" ref="profileService"/>
+        <property name="scannerUtil" ref="scannerUtil"/>
+        <property name="scannerText" ref="scannerText"/>
+        <property name="scannerNumber" ref="scannerNumber"/>
+    </bean>
+
+    <bean name="staffController" class="dasturlash.uz.controller.StaffController">
+        <property name="scannerUtil" ref="scannerUtil"/>
+        <property name="studentProfileController" ref="studentProfileController"/>
+        <property name="bookController" ref="bookController"/>
+    </bean>
+
+    <bean name="studentController" class="dasturlash.uz.controller.StudentController">
+        <property name="studentBookService" ref="studentBookService"/>
+        <property name="bookService" ref="bookService"/>
+        <property name="scannerText" ref="scannerText"/>
+        <property name="scannerNumber" ref="scannerNumber"/>
+    </bean>
+
+    <bean name="studentProfileController" class="dasturlash.uz.controller.StudentProfileController">
+        <property name="profileService" ref="profileService"/>
+        <property name="scannerUtil" ref="scannerUtil"/>
+        <property name="scannerText" ref="scannerText"/>
+        <property name="scannerNumber" ref="scannerNumber"/>
+    </bean>
+
+    <bean name="bookRepository" class="dasturlash.uz.repository.BookRepository">
+        <property name="categoryRepository" ref="categoryRepository"/>
+    </bean>
+
+    <bean name="studentBookRepository" class="dasturlash.uz.repository.StudentBookRepository">
+        <property name="bookRepository" ref="bookRepository"/>
+        <property name="profileRepository" ref="profileRepository"/>
+    </bean>
+
+    <bean name="authService" class="dasturlash.uz.service.AuthService">
+        <property name="profileRepository" ref="profileRepository"/>
+        <property name="adminController" ref="adminController"/>
+        <property name="staffController" ref="staffController"/>
+        <property name="studentController" ref="studentController"/>
+    </bean>
+
+    <bean name="bookService" class="dasturlash.uz.service.BookService">
+        <property name="categoryRepository" ref="categoryRepository"/>
+        <property name="bookRepository" ref="bookRepository"/>
+        <property name="categoryService" ref="categoryService"/>
+    </bean>
+
+    <bean name="categoryService" class="dasturlash.uz.service.CategoryService">
+        <property name="categoryRepository" ref="categoryRepository"/>
+    </bean>
+
+    <bean name="profileService" class="dasturlash.uz.service.ProfileService">
+        <property name="profileRepository" ref="profileRepository"/>
+        <property name="categoryService" ref="categoryService"/>
+    </bean>
+
+    <bean name="studentBookService" class="dasturlash.uz.service.StudentBookService">
+        <property name="studentBookRepository" ref="studentBookRepository"/>
+        <property name="bookRepository" ref="bookRepository"/>
+    </bean>
+
+    <bean name="initService" class="dasturlash.uz.service.InitService"/>
+    <bean name="categoryRepository" class="dasturlash.uz.repository.CategoryRepository"/>
+    <bean name="profileRepository" class="dasturlash.uz.repository.ProfileRepository"/>
+    <bean id="scanner" class="java.lang.String"/>
+    <bean id="scannerText" class="java.util.Scanner">
+        <constructor-arg value="#{T(System).in}"/>
+    </bean>
+    <bean id="scannerNumber" class="java.util.Scanner">
+        <constructor-arg value="#{T(System).in}"/>
+    </bean>
+    <bean id="scannerUtil" class="dasturlash.uz.util.ScannerUtil">
+        <property name="scanner" ref="scanner"/>
+    </bean>
+
+
+</beans>
