@@ -8,13 +8,18 @@ import dasturlash.uz.dto.StudentBook;
 import dasturlash.uz.enums.StudentBookStatus;
 import dasturlash.uz.repository.BookRepository;
 import dasturlash.uz.repository.StudentBookRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
+@Service
 public class StudentBookService {
+    @Autowired
     private StudentBookRepository studentBookRepository;
+    @Autowired
     private BookRepository bookRepository;
 
     public StudentBookRepository getStudentBookRepository() {

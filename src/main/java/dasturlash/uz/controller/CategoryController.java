@@ -4,14 +4,21 @@ import dasturlash.uz.container.ComponentContainer;
 import dasturlash.uz.dto.Category;
 import dasturlash.uz.service.CategoryService;
 import dasturlash.uz.util.ScannerUtil;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
 
 import java.util.Scanner;
 
+@Controller
 public class CategoryController {
-
+    @Autowired
     private CategoryService categoryService;
+    @Autowired
     private Scanner scannerText;
+    @Autowired
     private Scanner scannerNumber;
+    @Autowired
+    private ScannerUtil scannerUtil;
 
     public CategoryService getCategoryService() {
         return categoryService;
@@ -41,7 +48,7 @@ public class CategoryController {
         boolean loop = true;
         while (loop) {
             showMenu();
-            int action = ScannerUtil.getAction();
+            int action = scannerUtil.getAction();
             switch (action) {
                 case 1:
                     categoryService.list();

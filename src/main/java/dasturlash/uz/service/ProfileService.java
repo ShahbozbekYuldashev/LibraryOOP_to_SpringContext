@@ -7,12 +7,17 @@ import dasturlash.uz.enums.ProfileStatus;
 import dasturlash.uz.repository.ProfileRepository;
 import dasturlash.uz.util.MD5Util;
 import dasturlash.uz.util.ProfileValidationUtil;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
+@Service
 public class ProfileService {
+    @Autowired
     private ProfileRepository profileRepository;
+    @Autowired
     private CategoryService categoryService;
 
     public CategoryService getCategoryService() {

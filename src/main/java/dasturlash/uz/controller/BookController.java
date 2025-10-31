@@ -5,15 +5,23 @@ import dasturlash.uz.dto.Book;
 import dasturlash.uz.service.BookService;
 import dasturlash.uz.service.StudentBookService;
 import dasturlash.uz.util.ScannerUtil;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
 
 import java.time.LocalDate;
 import java.util.Scanner;
 
+@Controller
 public class BookController {
+    @Autowired
     private ScannerUtil scannerUtil;
+    @Autowired
     private Scanner scannerText;
+    @Autowired
     private Scanner scannerNumber;
+    @Autowired
     private StudentBookService studentBookService;
+    @Autowired
     private BookService bookService;
 
     public ScannerUtil getScannerUtil() {

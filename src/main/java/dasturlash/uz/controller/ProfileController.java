@@ -5,13 +5,20 @@ import dasturlash.uz.dto.Profile;
 import dasturlash.uz.enums.ProfileRole;
 import dasturlash.uz.service.ProfileService;
 import dasturlash.uz.util.ScannerUtil;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
 
 import java.util.Scanner;
 
+@Controller
 public class ProfileController {
+    @Autowired
     private ProfileService profileService;
+    @Autowired
     private Scanner scannerText;
+    @Autowired
     private Scanner scannerNumber;
+    @Autowired
     private ScannerUtil scannerUtil;
 
     public Scanner getScannerNumber() {

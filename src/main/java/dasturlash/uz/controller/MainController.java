@@ -1,32 +1,46 @@
 package dasturlash.uz.controller;
 
-import dasturlash.uz.container.ComponentContainer;
 import dasturlash.uz.dto.Profile;
 import dasturlash.uz.service.AuthService;
 import dasturlash.uz.service.BookService;
 import dasturlash.uz.service.CategoryService;
 import dasturlash.uz.service.InitService;
 import dasturlash.uz.util.ScannerUtil;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
 
 import java.util.Scanner;
 
+@Controller
 public class MainController {
+    @Autowired
     private InitService initService;
+    @Autowired
     private BookService bookService;
+    @Autowired
     private AuthService authService;
+    @Autowired
     private CategoryService categoryService;
+    @Autowired
     private Scanner scannerText;
+    @Autowired
     private Scanner scannerNumber;
+    @Autowired
+    private ScannerUtil scannerUtil;
+
+
     // lesson finished
     public void start() {
         initService.initCreateFile();
         initService.initAdmin();
         initService.initTestStudent();
 
+
+
         boolean loop = true;
         while (loop) {
             showMenu();
-            int action = ScannerUtil.getAction();
+            int action = scannerUtil.getAction();
             switch (action) {
                 case 1:
                     bookService.all();
@@ -114,48 +128,24 @@ public class MainController {
         bookService.byCategoryId(categoryId);
     }
 
-    public InitService getInitService() {
-        return initService;
-    }
-
     public void setInitService(InitService initService) {
         this.initService = initService;
-    }
-
-    public BookService getBookService() {
-        return bookService;
     }
 
     public void setBookService(BookService bookService) {
         this.bookService = bookService;
     }
 
-    public AuthService getAuthService() {
-        return authService;
-    }
-
     public void setAuthService(AuthService authService) {
         this.authService = authService;
-    }
-
-    public CategoryService getCategoryService() {
-        return categoryService;
     }
 
     public void setCategoryService(CategoryService categoryService) {
         this.categoryService = categoryService;
     }
 
-    public Scanner getScannerText() {
-        return scannerText;
-    }
-
     public void setScannerText(Scanner scannerText) {
         this.scannerText = scannerText;
-    }
-
-    public Scanner getScannerNumber() {
-        return scannerNumber;
     }
 
     public void setScannerNumber(Scanner scannerNumber) {

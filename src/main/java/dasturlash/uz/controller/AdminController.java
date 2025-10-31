@@ -3,12 +3,20 @@ package dasturlash.uz.controller;
 
 import dasturlash.uz.container.ComponentContainer;
 import dasturlash.uz.util.ScannerUtil;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
 
+@Controller
 public class AdminController {
+    @Autowired
     private ScannerUtil scannerUtil;
+    @Autowired
     private BookController bookController;
+    @Autowired
     private CategoryController categoryController;
+    @Autowired
     private StudentProfileController studentProfileController;
+    @Autowired
     private ProfileController profileController;
 
     public ScannerUtil getScannerUtil() {

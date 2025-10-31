@@ -4,14 +4,23 @@ import dasturlash.uz.container.ComponentContainer;
 import dasturlash.uz.service.BookService;
 import dasturlash.uz.service.StudentBookService;
 import dasturlash.uz.util.ScannerUtil;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
 
 import java.util.Scanner;
 
+@Controller
 public class StudentController {
+    @Autowired
     private StudentBookService studentBookService;
+    @Autowired
     private BookService bookService;
+    @Autowired
     private Scanner scannerText;
+    @Autowired
     private Scanner scannerNumber;
+    @Autowired
+    private ScannerUtil scannerUtil;
 
     public StudentBookService getStudentBookService() {
         return studentBookService;
@@ -51,7 +60,7 @@ public class StudentController {
         boolean loop = true;
         while (loop) {
             showMenu();
-            int action = ScannerUtil.getAction();
+            int action = scannerUtil.getAction();
             switch (action) {
                 case 1:
                     bookService.all();

@@ -3,6 +3,8 @@ package dasturlash.uz.repository;
 import dasturlash.uz.container.ComponentContainer;
 import dasturlash.uz.dto.StudentBook;
 import dasturlash.uz.enums.StudentBookStatus;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -14,8 +16,11 @@ import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Stream;
 
+@Repository
 public class StudentBookRepository {
+    @Autowired
     private BookRepository bookRepository;
+    @Autowired
     private ProfileRepository profileRepository;
 
 

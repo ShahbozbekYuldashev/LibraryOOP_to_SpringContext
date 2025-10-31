@@ -5,13 +5,20 @@ import dasturlash.uz.dto.Book;
 import dasturlash.uz.dto.Category;
 import dasturlash.uz.repository.BookRepository;
 import dasturlash.uz.repository.CategoryRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
+@Service
 public class BookService {
+    @Autowired
     private CategoryService categoryService;
+    @Autowired
     private BookRepository bookRepository;
+    @Autowired
     private CategoryRepository categoryRepository;
 
     public CategoryService getCategoryService() {
